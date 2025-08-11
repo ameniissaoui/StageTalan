@@ -1,0 +1,812 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    <title>Employee Performance Dashboard</title>
+{% endblock %}
+
+{% block css %}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+     Vendor CSS Files 
+    <link href="{{ asset('assets/vendorBack/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/boxicons/css/boxicons.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/quill/quill.snow.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/quill/quill.bubble.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/remixicon/remixicon.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/simple-datatables/style.css') }}" rel="stylesheet">
+     Template Main CSS File 
+    <link href="{{ asset('assets/cssBack/style.css') }}" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #34495e;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            background: white;
+            border-bottom: 1px solid #e0e6ed;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        /* Custom Actions Section */
+        .action-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg,
+                var(--primary-color) 0%,
+                var(--success-color) 25%,
+                var(--warning-color) 50%,
+                var(--danger-color) 75%,
+                var(--secondary-color) 100%);
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.25rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e6ed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .action-primary .action-icon {
+            background: var(--primary-color);
+        }
+
+        .action-success .action-icon {
+            background: var(--success-color);
+        }
+
+        .action-warning .action-icon {
+            background: var(--warning-color);
+        }
+
+        .action-secondary .action-icon {
+            background: var(--secondary-color);
+        }
+
+        .action-info .action-icon {
+            background: #17a2b8;
+        }
+
+        .action-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .action-description {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .action-link {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        /* Statistics Cards */
+        .stat-card {
+            border-left: 4px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .stat-card .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .stat-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            opacity: 0.8;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .data-table {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .data-table th {
+            background: var(--secondary-color);
+            color: white;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 1rem;
+            vertical-align: middle;
+        }
+        .data-table td {
+            padding: 0.8rem 1rem;
+            vertical-align: middle;
+            border-top: 1px solid #f1f5f9;
+        }
+        .employee-header {
+            background-color: #f8fafc;
+            font-weight: 600;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .employee-code {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .month-badge {
+            background: #e3f2fd;
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .resource-value {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+
+        .revenue-value {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .summary-badge {
+            background: #e8f5e9;
+            color: var(--success-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .pagination .page-link {
+            color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            margin: 0 3px;
+        }
+
+        .sort-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sort-link:hover {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .no-data {
+            color: #95a5a6;
+            font-style: italic;
+        }
+
+        .table-actions {
+            border-top: 1px solid #f1f5f9;
+            background: #f8fafc;
+            padding: 1rem;
+        }
+
+        .toggle-btn {
+            color: var(--primary-color);
+            background: none;
+            border: none;
+            transition: transform 0.2s ease;
+        }
+
+        .toggle-btn.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        @media (max-width: 768px) {
+            .stat-card,
+            .action-card {
+                margin-bottom: 1rem;
+            }
+
+            .action-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .detail-row {
+            background: #f8fafc;
+            border-left: 2px solid #e3f2fd;
+        }
+
+        .calculated-metrics {
+            background: #fafbfc;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .metric-item {
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 4px;
+            background: white;
+            border: 1px solid #e1e8ed;
+        }
+
+        .metric-label {
+            font-size: 0.7rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .metric-pm .metric-value { color: var(--warning-color); }
+        .metric-ca .metric-value { color: var(--success-color); }
+        .metric-cost .metric-value { color: var(--danger-color); }
+        .metric-gain .metric-value { color: var(--success-color); }
+        .metric-bonus .metric-value { color: var(--primary-color); }
+
+        .calculation-toggle {
+            background: none;
+            border: 1px solid #e1e8ed;
+            color: #64748b;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .calculation-toggle:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .calculation-toggle.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+{% endblock %}
+
+{% block main %}
+    <div class="container py-4">
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+
+        <div class="action-panel">
+            <h5 class="mb-4"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+            <div class="action-grid">
+                <div class="action-card action-primary">
+                    <div class="action-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="action-title">Import Data</div>
+                    <div class="action-description">Upload new employee records</div>
+                    <a href="{{ path('excel_import_form') }}" class="btn btn-sm btn-outline-primary action-link">
+                        Go <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+                <div class="action-card action-success">
+                    <div class="action-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="action-title">Export Data</div>
+                    <div class="action-description">Download current dataset</div>
+                    <a href="{{ path('employee_data_export') }}" class="btn btn-sm btn-outline-success action-link">
+                        Go <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+                <div class="action-card action-warning">
+                    <div class="action-icon">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                    <div class="action-title">Expand All</div>
+                    <div class="action-description">Show all employee details</div>
+                    <button onclick="expandAll()" class="btn btn-sm btn-outline-warning action-link">
+                        Go <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                </div>
+
+                <div class="action-card action-secondary">
+                    <div class="action-icon">
+                        <i class="fas fa-compress"></i>
+                    </div>
+                    <div class="action-title">Collapse All</div>
+                    <div class="action-description">Hide all employee details</div>
+                    <button onclick="collapseAll()" class="btn btn-sm btn-outline-secondary action-link">
+                        Go <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                </div>
+
+                <div class="action-card action-info">
+                    <div class="action-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <div class="action-title">Print Report</div>
+                    <div class="action-description">Generate printable version</div>
+                    <button onclick="window.print()" class="btn btn-sm btn-outline-info action-link">
+                        Go <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="filter-section">
+            <h5 class="mb-4"><i class="fas fa-cogs me-2"></i>Calculation Parameters</h5>
+            <form method="POST" class="row g-3" action="{{ path('employee_data_table') }}">
+                <div class="col-md-4">
+                    <label for="param_x" class="form-label">PARAM_X</label>
+                    <input type="number" step="0.001" class="form-control" id="param_x" name="param_x"
+                           value="{{ paramX|number_format(3, '.', '') }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="exchange_rate" class="form-label">Exchange Rate</label>
+                    <input type="number" step="0.001" class="form-control" id="exchange_rate" name="exchange_rate"
+                           value="{{ exchangeRate|number_format(3, '.', '') }}" required>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-calculator me-1"></i> Recalculate & Save
+                    </button>
+                </div>
+            </form>
+            <div class="mt-3 text-muted small">
+                Current Multiplier: {{ currentMultiplier|number_format(3, '.', '') }} (PARAM_X / Exchange Rate)
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h5 class="mb-4"><i class="fas fa-filter me-2"></i>Filters</h5>
+            <form method="GET" class="row g-3" action="{{ path('employee_data_table') }}">
+                <div class="col-md-4">
+                    <label for="search" class="form-label">Search Employees</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" id="search" name="search"
+                               value="{{ search }}" placeholder="Employee code or name...">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label for="month" class="form-label">Filter by Month</label>
+                    <select class="form-select" id="month" name="month">
+                        <option value="">All Months</option>
+                        {% for month in months %}
+                            <option value="{{ month }}" {{ monthFilter == month ? 'selected' : '' }}>
+                                {{ month }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-filter me-1"></i> Apply
+                    </button>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <a href="{{ path('employee_data_table') }}" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-sync-alt me-1"></i> Reset
+                    </a>
+                </div>
+            </form>
+        </div>
+        <div class="data-table mb-4" id="employee-table">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%"></th>
+                            <th style="width: 25%">Employee</th>
+                            <th style="width: 20%">Period</th>
+                            <th style="width: 20%" class="text-end">working days</th>
+                            <th style="width: 20%" class="text-end">Revenue</th>
+                            <th style="width: 10%">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set groupedResults = {} %}
+                        {% for result in results %}
+                            {% if result.activity_id %}
+                                {% set empCode = result.employeeCode %}
+                                {% if groupedResults[empCode] is not defined %}
+                                    {% set groupedResults = groupedResults|merge({(empCode): {
+                                        'employee_id': result.employee_id,
+                                        'employeeCode': result.employeeCode,
+                                        'seniority': result.seniority,
+                                        'salary': result.salary,
+                                        'records': [],
+                                        'total_resource': 0,
+                                        'total_revenue': 0,
+                                        'count': 0
+                                    }}) %}
+                                {% endif %}
+                                {% set groupedResults = groupedResults|merge({(empCode): groupedResults[empCode]|merge({
+                                    'records': groupedResults[empCode].records|merge([result]),
+                                    'total_resource': groupedResults[empCode].total_resource + result.actualResourceUsage,
+                                    'total_revenue': groupedResults[empCode].total_revenue + result.actualInternalRevenue,
+                                    'count': groupedResults[empCode].count + 1
+                                })}) %}
+                            {% endif %}
+                        {% endfor %}
+
+                        {% for empCode, group in groupedResults %}
+                            <tr class="employee-header">
+                                <td>
+                                    <button class="toggle-btn" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#employee-{{ empCode }}" aria-expanded="true">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </td>
+                                <td>
+                                    <span class="employee-code">{{ empCode }}</span>
+                                </td>
+                                <td>
+                                    <span class="summary-badge">{{ group.count }} records</span>
+                                </td>
+                                <td class="text-end">
+                                    <span class="resource-value">{{ group.total_resource|number_format(2) }}</span>
+                                </td>
+                                <td class="text-end">
+                                    <span class="revenue-value">${{ group.total_revenue|number_format(2) }}</span>
+                                </td>
+                                <td></td>
+                            </tr>
+
+                            {% for record in group.records %}
+                                <tr class="collapse show detail-row" id="employee-{{ empCode }}">
+                                    <td></td>
+                                    <td><small class="text-muted"></small></td>
+                                    <td>
+                                        <span class="month-badge">
+                                            <i class="fas fa-calendar me-1"></i>{{ record.monthName }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="resource-value">{{ record.actualResourceUsage|number_format(2) }}</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="revenue-value">${{ record.actualInternalRevenue|number_format(2) }}</span>
+                                    </td>
+                                    <td>
+                                        <button class="calculation-toggle" onclick="toggleCalculations(this)">
+                                            <i class="fas fa-calculator me-1"></i>Show
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="collapse detail-row calculation-details" style="display: none;">
+                                    <td colspan="6">
+                                        <div class="calculated-metrics">
+                                            <div class="metric-grid">
+                                                {% if record.calculations is defined %}
+                                                    <div class="metric-item metric-pm">
+                                                        <div class="metric-label">PM (Point Mort)</div>
+                                                        <div class="metric-value">{{ record.calculations.pm|number_format(2) }}</div>
+                                                    </div>
+                                                    <div class="metric-item metric-ca">
+                                                        <div class="metric-label">CA (Chiffre Affaires)</div>
+                                                        <div class="metric-value">{{ record.calculations.ca|number_format(2) }}</div>
+                                                    </div>
+                                                    <div class="metric-item metric-cost">
+                                                        <div class="metric-label">Cost</div>
+                                                        <div class="metric-value">{{ record.calculations.cost|number_format(2) }}</div>
+                                                    </div>
+                                                    <div class="metric-item metric-gain">
+                                                        <div class="metric-label">Gain</div>
+                                                        <div class="metric-value">{{ record.calculations.gain|number_format(2) }}</div>
+                                                    </div>
+                                                    <div class="metric-item metric-bonus">
+                                                        <div class="metric-label">Bonus</div>
+                                                        <div class="metric-value">{{ record.calculations.bonus|number_format(2) }}</div>
+                                                    </div>
+                                                    <div class="metric-item">
+                                                        <div class="metric-label">Inactivity Days</div>
+                                                        <div class="metric-value">{{ record.inactivity_days }}</div>
+                                                    </div>
+                                                {% else %}
+                                                    <div class="metric-item">
+                                                        <div class="metric-label">Calculations</div>
+                                                        <div class="metric-value text-muted">Not available</div>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% endfor %}
+
+                        {% if results is empty %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    <div class="no-data">
+                                        <i class="fas fa-inbox fa-2x mb-2"></i>
+                                        <p class="mb-0">No employee data found</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            {% if totalPages > 1 %}
+                <div class="table-actions">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="text-muted small">
+                                Showing {{ ((currentPage - 1) * limit + 1) }} to {{ min(currentPage * limit, totalRecords) }}
+                                of {{ totalRecords }} records
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <nav aria-label="Page navigation" class="float-md-end">
+                                <ul class="pagination pagination-sm justify-content-center justify-content-md-end mb-0">
+                                    {% if currentPage > 1 %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="{{ path('employee_data_table', {
+                                                search: search,
+                                                month: monthFilter,
+                                                sort: sortBy,
+                                                direction: sortDirection,
+                                                page: currentPage - 1
+                                            }) }}">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    {% for page in range(max(1, currentPage - 2), min(totalPages, currentPage + 2)) %}
+                                        <li class="page-item {{ page == currentPage ? 'active' : '' }}">
+                                            <a class="page-link" href="{{ path('employee_data_table', {
+                                                search: search,
+                                                month: monthFilter,
+                                                sort: sortBy,
+                                                direction: sortDirection,
+                                                page: page
+                                            }) }}">
+                                                {{ page }}
+                                            </a>
+                                        </li>
+                                    {% endfor %}
+                                    {% if currentPage < totalPages %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="{{ path('employee_data_table', {
+                                                search: search,
+                                                month: monthFilter,
+                                                sort: sortBy,
+                                                direction: sortDirection,
+                                                page: currentPage + 1
+                                            }) }}">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="{{ asset('assets/vendorBack/apexcharts/apexcharts.min.js') }}"></script>
+    <script src="{{ asset('assets/vendorBack/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/vendorBack/chart.js/chart.umd.js') }}"></script>
+    <script src="{{ asset('assets/vendorBack/echarts/echarts.min.js') }}"></script>
+    <script src="{{ asset('assets/vendorBack/quill/quill.js') }}"></script>
+    <script src="{{ asset('assets/vendorBack/simple-datatables/simple-datatables.js') }}"></script>
+    <script src="{{ asset('assets/vendorBack/tinymce/tinymce.min.js') }}"></script>
+    <script src="{{ asset('assets/vendorBack/php-email-form/validate.js') }}"></script>
+    <script src="{{ asset('assets/jsBack/main.js') }}"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function toggleCalculations(button) {
+            const row = button.closest('tr');
+            const calculationRow = row.nextElementSibling;
+
+            if (calculationRow.style.display === 'none') {
+                calculationRow.style.display = 'table-row';
+                button.innerHTML = '<i class="fas fa-calculator me-1"></i>Hide';
+                button.classList.add('active');
+            } else {
+                calculationRow.style.display = 'none';
+                button.innerHTML = '<i class="fas fa-calculator me-1"></i>Show';
+                button.classList.remove('active');
+            }
+        }
+
+        // Toggle button rotation
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.toggle-btn');
+
+            toggleButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    this.classList.toggle('collapsed');
+                });
+            });
+        });
+    </script>
+
+    <script>
+        // Auto-submit form on month filter change
+        document.getElementById('month').addEventListener('change', function() {
+            this.form.submit();
+        });
+
+        // Clear search on escape key
+        document.getElementById('search').addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                this.value = '';
+                this.form.submit();
+            }
+        });
+
+        // Toggle button rotation (duplicate, can be removed if the first one is sufficient)
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.toggle-btn');
+
+            toggleButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    this.classList.toggle('collapsed');
+                });
+            });
+        });
+
+        // Expand all employees
+        function expandAll() {
+            const collapses = document.querySelectorAll('#employee-table .collapse');
+            collapses.forEach(collapse => {
+                new bootstrap.Collapse(collapse, { show: true });
+            });
+
+            const buttons = document.querySelectorAll('#employee-table .toggle-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('collapsed');
+            });
+        }
+
+        // Collapse all employees
+        function collapseAll() {
+            const collapses = document.querySelectorAll('#employee-table .collapse');
+            collapses.forEach(collapse => {
+                new bootstrap.Collapse(collapse, { hide: true });
+            });
+
+            const buttons = document.querySelectorAll('#employee-table .toggle-btn');
+            buttons.forEach(btn => {
+                btn.classList.add('collapsed');
+            });
+        }
+    </script>
+{% endblock %}

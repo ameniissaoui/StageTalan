@@ -1,0 +1,582 @@
+{# templates/dashboard/daily_details.html.twig #}
+{% extends 'base.html.twig' %} {# Assuming you have a base layout #}
+
+{% block title %}Daily CRA Details{% endblock %}
+
+{% block css %}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Vendor CSS Files -->
+    <link href="{{ asset('assets/vendorBack/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/boxicons/css/boxicons.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/quill/quill.snow.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/quill/quill.bubble.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/remixicon/remixicon.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendorBack/simple-datatables/style.css') }}" rel="stylesheet">
+    <!-- Template Main CSS File -->
+    <link href="{{ asset('assets/cssBack/style.css') }}" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #4A90E2;
+            --light-blue: #E8F4FD;
+            --soft-green: #52C41A;
+            --light-green: #F6FFED;
+            --soft-orange: #FA8C16;
+            --light-orange: #FFF7E6;
+            --soft-red: #FF4D4F;
+            --light-red: #FFF1F0;
+            --soft-gray: #8C8C8C;
+            --light-gray: #FAFAFA;
+            --background: #F8FAFC;
+            --white: #FFFFFF;
+            --text-primary: #262626;
+            --text-secondary: #595959;
+            --text-light: #8C8C8C;
+            --border-color: #E8E8E8;
+            --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--background);
+            margin: 0;
+            padding: 24px;
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .header-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue), #6BB6FF);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .info-card {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .info-card-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-blue);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .info-card-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .info-card-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        /* Calendar Section */
+        .calendar-container {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+        }
+
+        .calendar-header {
+            margin-bottom: 24px;
+        }
+
+        .calendar-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 8px 0;
+        }
+
+        .calendar-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+        }
+
+        .calendar-day-header {
+            font-weight: 600;
+            text-align: center;
+            padding: 16px 8px;
+            background: var(--light-gray);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .calendar-day {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            transition: all 0.2s ease;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calendar-day:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Status-based styling */
+        .calendar-day.status-submitted {
+            background: var(--light-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .calendar-day.status-not_submitted {
+            background: var(--light-red);
+            border-color: var(--soft-red);
+        }
+
+        .calendar-day.status-verified {
+            background: var(--light-green);
+            border-color: var(--soft-green);
+        }
+
+        .calendar-day.status-non_verified {
+            background: var(--light-orange);
+            border-color: var(--soft-orange);
+        }
+
+        .calendar-day.weekend {
+            background: var(--light-gray);
+            border-color: var(--border-color);
+            opacity: 0.8;
+        }
+
+        .calendar-day.not-in-month {
+            background: #FBFBFB;
+            border-color: #F0F0F0;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .day-number {
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .calendar-day.weekend .day-number,
+        .calendar-day.not-in-month .day-number {
+            color: var(--text-light);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 20px;
+            text-transform: capitalize;
+            min-width: 80px;
+        }
+
+        .status-indicator i {
+            font-size: 14px;
+        }
+
+        .status-indicator.status-submitted {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .status-indicator.status-not_submitted {
+            background: var(--soft-red);
+            color: white;
+        }
+
+        .status-indicator.status-verified {
+            background: var(--soft-green);
+            color: white;
+        }
+
+        .status-indicator.status-non_verified {
+            background: var(--soft-orange);
+            color: white;
+        }
+
+        .status-indicator.weekend {
+            background: var(--soft-gray);
+            color: white;
+        }
+
+        /* Navigation */
+        .navigation {
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-light);
+        }
+
+        .back-button:hover {
+            background: #3A7BD5;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-medium);
+            color: white;
+            text-decoration: none;
+        }
+
+        .back-button i {
+            font-size: 16px;
+        }
+
+        /* Legend */
+        .status-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .legend-color.submitted { background: var(--light-blue); }
+        .legend-color.not-submitted { background: var(--light-red); }
+        .legend-color.verified { background: var(--light-green); }
+        .legend-color.non-verified { background: var(--light-orange); }
+        .legend-color.weekend { background: var(--light-gray); }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .page-header,
+            .calendar-container {
+                padding: 24px;
+            }
+
+            .header-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .header-title h1 {
+                font-size: 24px;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                gap: 8px;
+            }
+
+            .calendar-day {
+                min-height: 80px;
+                padding: 12px 8px;
+            }
+
+            .day-number {
+                font-size: 20px;
+            }
+
+            .status-indicator {
+                font-size: 11px;
+                padding: 4px 8px;
+                min-width: 70px;
+            }
+
+            .status-legend {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .back-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header,
+            .calendar-container {
+                padding: 20px;
+            }
+
+            .header-title h1 {
+                font-size: 22px;
+            }
+
+            .calendar-day {
+                min-height: 70px;
+                padding: 10px 6px;
+            }
+
+            .day-number {
+                font-size: 18px;
+            }
+
+            .status-indicator {
+                font-size: 10px;
+                padding: 3px 6px;
+                min-width: 60px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block main %}
+    <div class="page-container">
+        <!-- Header Section -->
+        <div class="page-header">
+            <div class="header-title">
+                <div class="header-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <h1>Daily CRA Details</h1>
+            </div>
+            
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-card-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="info-card-title">Employee</h3>
+                    </div>
+                    <p class="info-card-value">{{ employee.employeeCode }}</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-card-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <h3 class="info-card-title">Month</h3>
+                    </div>
+                    <p class="info-card-value">{{ selectedMonth|date('F Y') }}</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="info-card-title">Summary</h3>
+                    </div>
+                    <p class="info-card-value">
+                        {{ monthlyCompliance.daysSubmitted + monthlyCompliance.daysVerified }}/{{ monthlyCompliance.totalWorkingDays }} days
+                        <br><small style="color: var(--text-secondary); font-weight: 400;">
+                            ({{ monthlyCompliance.daysVerified }} verified, {{ monthlyCompliance.daysNonVerified }} non-verified)
+                        </small>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Section -->
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <h2 class="calendar-title">Monthly Calendar View</h2>
+                <p class="calendar-subtitle">Track your daily CRA submissions and verification status</p>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="calendar-day-header">Sun</div>
+                <div class="calendar-day-header">Mon</div>
+                <div class="calendar-day-header">Tue</div>
+                <div class="calendar-day-header">Wed</div>
+                <div class="calendar-day-header">Thu</div>
+                <div class="calendar-day-header">Fri</div>
+                <div class="calendar-day-header">Sat</div>
+
+                {# Fill in leading empty days for the first week #}
+                {% set firstDayOfMonth = selectedMonth|date('w') %} {# 0 for Sunday, 6 for Saturday #}
+                {% for i in 0..(firstDayOfMonth - 1) %}
+                    <div class="calendar-day not-in-month"></div>
+                {% endfor %}
+
+                {% for entry in dailyEntries %}
+                    {% set dayOfWeek = entry.date|date('w') %} {# 0 for Sunday, 6 for Saturday #}
+                    {% set isWeekend = (dayOfWeek == 0 or dayOfWeek == 6) %}
+                    <div class="calendar-day
+                        {% if not entry.isWorkingDay %}weekend
+                        {% else %}status-{{ entry.status }}{% endif %}
+                    ">
+                        <span class="day-number">{{ entry.date|date('j') }}</span>
+                        {% if entry.isWorkingDay %}
+                            <div class="status-indicator status-{{ entry.status }}">
+                                {% if entry.status == 'submitted' %}<i class="fas fa-paper-plane"></i>
+                                {% elseif entry.status == 'not_submitted' %}<i class="fas fa-times"></i>
+                                {% elseif entry.status == 'verified' %}<i class="fas fa-check"></i>
+                                {% elseif entry.status == 'non_verified' %}<i class="fas fa-exclamation"></i>
+                                {% endif %}
+                                {{ entry.status|replace({'_': ' '}) }}
+                            </div>
+                        {% else %}
+                            <div class="status-indicator weekend">
+                                <i class="fas fa-umbrella-beach"></i> Weekend
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Status Legend -->
+            <div class="status-legend">
+                <div class="legend-item">
+                    <div class="legend-color submitted"></div>
+                    <span>Submitted</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color not-submitted"></div>
+                    <span>Not Submitted</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color verified"></div>
+                    <span>Verified</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color non-verified"></div>
+                    <span>Non-Verified</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color weekend"></div>
+                    <span>Weekend</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <a href="{{ path('app_cra_dashboard', {'month': selectedMonth|date('Y-m')}) }}" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Back to Monthly Summary
+            </a>
+        </div>
+    </div>
+{% endblock %}
