@@ -1,0 +1,690 @@
+[
+  {
+    "parent_id": "65149732BPI",
+    "category": "BPI",
+    "avg_revenue": 6199.99,
+    "latest_revenue": 3128.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "789105326BPI",
+    "category": "BPI",
+    "avg_revenue": 5439.46,
+    "latest_revenue": 3519.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "69127385BPI",
+    "category": "BPI",
+    "avg_revenue": 5377.0,
+    "latest_revenue": 2830.5,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "8297104365UP ",
+    "category": "UP ",
+    "avg_revenue": 5337.68,
+    "latest_revenue": 6104.7,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "83971426BPI",
+    "category": "BPI",
+    "avg_revenue": 4976.15,
+    "latest_revenue": 3060.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7104593286BPI",
+    "category": "BPI",
+    "avg_revenue": 4903.14,
+    "latest_revenue": 3519.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "6190473285BPI",
+    "category": "BPI",
+    "avg_revenue": 4898.83,
+    "latest_revenue": 5818.25,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "6510489327BPI",
+    "category": "BPI",
+    "avg_revenue": 4886.73,
+    "latest_revenue": 4088.5,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "879106532COE",
+    "category": "COE",
+    "avg_revenue": 4714.37,
+    "latest_revenue": 5865.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "731092685BPI",
+    "category": "BPI",
+    "avg_revenue": 4671.81,
+    "latest_revenue": 1292.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "729103465BPI",
+    "category": "BPI",
+    "avg_revenue": 4649.05,
+    "latest_revenue": 1258.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "651093278BPI",
+    "category": "BPI",
+    "avg_revenue": 4626.06,
+    "latest_revenue": 5491.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7091432658EIF",
+    "category": "EIF",
+    "avg_revenue": 4576.05,
+    "latest_revenue": 4641.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7291064358BPI",
+    "category": "BPI",
+    "avg_revenue": 4544.72,
+    "latest_revenue": 6120.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "6710492385LOW",
+    "category": "LOW",
+    "avg_revenue": 4397.26,
+    "latest_revenue": 2861.54,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7104598326BPI",
+    "category": "BPI",
+    "avg_revenue": 4345.37,
+    "latest_revenue": 2830.5,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "7814326905BPI",
+    "category": "BPI",
+    "avg_revenue": 4338.44,
+    "latest_revenue": 2201.5,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "781432965SAG",
+    "category": "SAG",
+    "avg_revenue": 4332.75,
+    "latest_revenue": 2512.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "8297105346GRD",
+    "category": "GRD",
+    "avg_revenue": 4328.05,
+    "latest_revenue": 3570.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7091453268TOT",
+    "category": "TOT",
+    "avg_revenue": 4325.18,
+    "latest_revenue": 6289.96,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "715692043EIF",
+    "category": "EIF",
+    "avg_revenue": 4313.55,
+    "latest_revenue": 10030.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "6710459832UP ",
+    "category": "UP ",
+    "avg_revenue": 4284.34,
+    "latest_revenue": 4602.75,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "8297104365BPI",
+    "category": "BPI",
+    "avg_revenue": 4239.98,
+    "latest_revenue": 1224.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "7915032846TOT",
+    "category": "TOT",
+    "avg_revenue": 4194.11,
+    "latest_revenue": 2711.5,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "721036598GRD",
+    "category": "GRD",
+    "avg_revenue": 4168.22,
+    "latest_revenue": 1436.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "829710356GRD",
+    "category": "GRD",
+    "avg_revenue": 4071.9,
+    "latest_revenue": 2677.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "8397104526GRD",
+    "category": "GRD",
+    "avg_revenue": 4069.61,
+    "latest_revenue": 4998.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "829710536GRD",
+    "category": "GRD",
+    "avg_revenue": 3944.11,
+    "latest_revenue": 1878.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "6814597023UP ",
+    "category": "UP ",
+    "avg_revenue": 3915.85,
+    "latest_revenue": 1534.3,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "79108325INT",
+    "category": "INT",
+    "avg_revenue": 3887.81,
+    "latest_revenue": 446.82,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "789105326GRD",
+    "category": "GRD",
+    "avg_revenue": 3849.53,
+    "latest_revenue": 2856.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7104932865GRD",
+    "category": "GRD",
+    "avg_revenue": 3827.28,
+    "latest_revenue": 3366.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7104932658UP ",
+    "category": "UP ",
+    "avg_revenue": 3771.19,
+    "latest_revenue": 4037.6,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7914053268I-H",
+    "category": "I-H",
+    "avg_revenue": 3746.87,
+    "latest_revenue": 4635.05,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "891547326UP ",
+    "category": "UP ",
+    "avg_revenue": 3734.47,
+    "latest_revenue": 2805.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7410532869EIF",
+    "category": "EIF",
+    "avg_revenue": 3726.91,
+    "latest_revenue": 2431.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "681497325GRD",
+    "category": "GRD",
+    "avg_revenue": 3696.72,
+    "latest_revenue": 2830.5,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "71093268DEP",
+    "category": "DEP",
+    "avg_revenue": 3695.29,
+    "latest_revenue": 256.78,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "791063285POT",
+    "category": "POT",
+    "avg_revenue": 3681.01,
+    "latest_revenue": 4641.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "8312405679EIF",
+    "category": "EIF",
+    "avg_revenue": 3680.06,
+    "latest_revenue": 6994.47,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "79143268UP ",
+    "category": "UP ",
+    "avg_revenue": 3661.85,
+    "latest_revenue": 3306.81,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "6510493278BPI",
+    "category": "BPI",
+    "avg_revenue": 3645.2,
+    "latest_revenue": 1054.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "831097265GRD",
+    "category": "GRD",
+    "avg_revenue": 3637.92,
+    "latest_revenue": 2528.75,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "739104268GRD",
+    "category": "GRD",
+    "avg_revenue": 3603.85,
+    "latest_revenue": 1721.25,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "701549326GRD",
+    "category": "GRD",
+    "avg_revenue": 3547.38,
+    "latest_revenue": 1768.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7910432685BPI",
+    "category": "BPI",
+    "avg_revenue": 3539.7,
+    "latest_revenue": 1292.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7510498326UP ",
+    "category": "UP ",
+    "avg_revenue": 3506.51,
+    "latest_revenue": 3561.18,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "731052689BPI",
+    "category": "BPI",
+    "avg_revenue": 3501.0,
+    "latest_revenue": 3230.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "651093287UP ",
+    "category": "UP ",
+    "avg_revenue": 3468.61,
+    "latest_revenue": 3052.44,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "901532678TOT",
+    "category": "TOT",
+    "avg_revenue": 3453.57,
+    "latest_revenue": 1506.85,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "7914053286INF",
+    "category": "INF",
+    "avg_revenue": 3432.63,
+    "latest_revenue": 3529.82,
+    "has_model": false,
+    "model_accuracy": 0
+  },
+  {
+    "parent_id": "79125348GRD",
+    "category": "GRD",
+    "avg_revenue": 3422.08,
+    "latest_revenue": 1428.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7104925368BPI",
+    "category": "BPI",
+    "avg_revenue": 3410.4,
+    "latest_revenue": 1130.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7810543269GRD",
+    "category": "GRD",
+    "avg_revenue": 3386.79,
+    "latest_revenue": 3213.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "651049327GRD",
+    "category": "GRD",
+    "avg_revenue": 3377.58,
+    "latest_revenue": 3956.75,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "651097328BPI",
+    "category": "BPI",
+    "avg_revenue": 3309.43,
+    "latest_revenue": 1377.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "789103265GRD",
+    "category": "GRD",
+    "avg_revenue": 3277.49,
+    "latest_revenue": 1606.5,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "839710526GRD",
+    "category": "GRD",
+    "avg_revenue": 3274.83,
+    "latest_revenue": 1759.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "6510973284TAL",
+    "category": "TAL",
+    "avg_revenue": 3270.09,
+    "latest_revenue": 1260.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "839710265GRD",
+    "category": "GRD",
+    "avg_revenue": 3258.67,
+    "latest_revenue": 1589.5,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "6710453298GRD",
+    "category": "GRD",
+    "avg_revenue": 3250.15,
+    "latest_revenue": 2594.63,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "8497150326GRD",
+    "category": "GRD",
+    "avg_revenue": 3242.13,
+    "latest_revenue": 1415.25,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "8310597426TAL",
+    "category": "TAL",
+    "avg_revenue": 3222.63,
+    "latest_revenue": 1440.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "831059267BPI",
+    "category": "BPI",
+    "avg_revenue": 3220.52,
+    "latest_revenue": 3068.5,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7091632584GRD",
+    "category": "GRD",
+    "avg_revenue": 3215.01,
+    "latest_revenue": 1661.75,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "791403268GRD",
+    "category": "GRD",
+    "avg_revenue": 3214.61,
+    "latest_revenue": 1224.0,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "697150328GRD",
+    "category": "GRD",
+    "avg_revenue": 3178.99,
+    "latest_revenue": 1377.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "849710325UP ",
+    "category": "UP ",
+    "avg_revenue": 3140.65,
+    "latest_revenue": 331.37,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "79105328ERI",
+    "category": "ERI",
+    "avg_revenue": 3130.14,
+    "latest_revenue": 1453.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "709143268BPI",
+    "category": "BPI",
+    "avg_revenue": 3099.28,
+    "latest_revenue": 1453.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "71093265GRD",
+    "category": "GRD",
+    "avg_revenue": 3046.97,
+    "latest_revenue": 1258.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "8391047265GRD",
+    "category": "GRD",
+    "avg_revenue": 3002.99,
+    "latest_revenue": 3927.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "69127385GRD",
+    "category": "GRD",
+    "avg_revenue": 2971.13,
+    "latest_revenue": 1606.5,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "831059726BPI",
+    "category": "BPI",
+    "avg_revenue": 2969.63,
+    "latest_revenue": 1530.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "73109285GRD",
+    "category": "GRD",
+    "avg_revenue": 2943.6,
+    "latest_revenue": 1606.5,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "839710526UP ",
+    "category": "UP ",
+    "avg_revenue": 2855.01,
+    "latest_revenue": 3222.03,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "69127358GRD",
+    "category": "GRD",
+    "avg_revenue": 2845.4,
+    "latest_revenue": 1683.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "6510932784GRD",
+    "category": "GRD",
+    "avg_revenue": 2810.78,
+    "latest_revenue": 1683.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "7914032658TAL",
+    "category": "TAL",
+    "avg_revenue": 2809.2,
+    "latest_revenue": 1530.0,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "7510483269GRD",
+    "category": "GRD",
+    "avg_revenue": 2770.21,
+    "latest_revenue": 1721.25,
+    "has_model": true,
+    "model_accuracy": 66.7
+  },
+  {
+    "parent_id": "8497105326GRD",
+    "category": "GRD",
+    "avg_revenue": 2763.4,
+    "latest_revenue": 1530.0,
+    "has_model": true,
+    "model_accuracy": 50.0
+  },
+  {
+    "parent_id": "90158327GRD",
+    "category": "GRD",
+    "avg_revenue": 2758.36,
+    "latest_revenue": 663.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  },
+  {
+    "parent_id": "821059367GRD",
+    "category": "GRD",
+    "avg_revenue": 2708.57,
+    "latest_revenue": 2448.0,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "791503268GRD",
+    "category": "GRD",
+    "avg_revenue": 2635.05,
+    "latest_revenue": 2524.5,
+    "has_model": true,
+    "model_accuracy": 100.0
+  },
+  {
+    "parent_id": "6510893274GRD",
+    "category": "GRD",
+    "avg_revenue": 2480.64,
+    "latest_revenue": 748.0,
+    "has_model": true,
+    "model_accuracy": 0.0
+  },
+  {
+    "parent_id": "6510239748GRD",
+    "category": "GRD",
+    "avg_revenue": 2388.45,
+    "latest_revenue": 1836.0,
+    "has_model": true,
+    "model_accuracy": 33.3
+  }
+]

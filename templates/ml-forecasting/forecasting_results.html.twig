@@ -1,0 +1,489 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comprehensive Forecasting Results{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .forecasting-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .forecasting-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+        .employee-forecast-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        .employee-forecast-card:hover {
+            border-left-color: #764ba2;
+            transform: translateX(5px);
+        }
+        .trend-positive {
+            color: #28a745;
+        }
+        .trend-negative {
+            color: #dc3545;
+        }
+        .trend-neutral {
+            color: #6c757d;
+        }
+        .forecast-month {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        .performance-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .performance-excellent {
+            background: #d4edda;
+            color: #155724;
+        }
+        .performance-good {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .performance-average {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .performance-poor {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+{% endblock %}
+
+{% block main %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">
+                    <i class="fas fa-chart-line text-primary"></i>
+                    Comprehensive Forecasting Results
+                </h1>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <a href="{{ path('ml_forecasting_dashboard') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+
+            {% if not api_available %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Error:</strong> {{ error|default('Could not load forecasting results') }}
+                </div>
+            {% else %}
+                <!-- Summary Metrics -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value">{{ forecasting_results.summary.total_employees_trained }}</div>
+                            <div class="metric-label">Employees Trained</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value">{{ forecasting_results.summary.total_forecasts }}</div>
+                            <div class="metric-label">Total Forecasts</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value">€{{ forecasting_results.summary.total_predicted_revenue|number_format(0, ',', '.') }}</div>
+                            <div class="metric-label">Total Predicted Revenue</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value">€{{ forecasting_results.summary.avg_predicted_revenue|number_format(0, ',', '.') }}</div>
+                            <div class="metric-label">Avg Revenue per Forecast</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="forecasting-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-chart-pie text-primary"></i>
+                                    Forecast Performance Distribution
+                                </h5>
+                                <div class="chart-container">
+                                    <canvas id="performanceChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="forecasting-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-calendar-alt text-primary"></i>
+                                    Monthly Revenue Forecast
+                                </h5>
+                                <div class="chart-container">
+                                    <canvas id="monthlyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Performers -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="forecasting-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-trophy text-warning"></i>
+                                    Top Performing Employees
+                                </h5>
+                                <div class="row">
+                                    {% for employeeId, employee in forecasting_results.top_performers|slice(0, 6) %}
+                                        <div class="col-md-6 col-lg-4">
+                                            <div class="employee-forecast-card">
+                                                <div class="d-flex justify-content-between align-items-start">
+                                                    <div>
+                                                        <h6 class="mb-1">{{ employeeId }}</h6>
+                                                        <p class="text-muted mb-2">
+                                                            {{ employee.forecast_count }} forecasts
+                                                        </p>
+                                                    </div>
+                                                    <span class="performance-badge performance-excellent">
+                                                        Top {{ loop.index }}
+                                                    </span>
+                                                </div>
+                                                <div class="row text-center">
+                                                    <div class="col-6">
+                                                        <div class="text-success">
+                                                            <strong>€{{ employee.total_predicted_revenue|number_format(0, ',', '.') }}</strong>
+                                                            <div class="small">Total Revenue</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <div class="text-info">
+                                                            <strong>{{ (employee.positive_forecast_ratio * 100)|round(1) }}%</strong>
+                                                            <div class="small">Positive Ratio</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Employee Forecasts -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="forecasting-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-users text-primary"></i>
+                                    Employee Forecast Details
+                                </h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Employee ID</th>
+                                                <th>Total Predicted Revenue</th>
+                                                <th>Avg Revenue</th>
+                                                <th>Positive Ratio</th>
+                                                <th>Forecast Count</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for employeeId, employee in forecasting_results.employee_forecasts %}
+                                                <tr>
+                                                    <td>
+                                                        <strong>{{ employeeId }}</strong>
+                                                    </td>
+                                                    <td>
+                                                        <span class="{% if employee.total_predicted_revenue > 0 %}text-success{% else %}text-danger{% endif %}">
+                                                            €{{ employee.total_predicted_revenue|number_format(0, ',', '.') }}
+                                                        </span>
+                                                    </td>
+                                                    <td>€{{ employee.avg_predicted_revenue|number_format(0, ',', '.') }}</td>
+                                                    <td>
+                                                        <div class="progress" style="height: 20px;">
+                                                            <div class="progress-bar bg-success" 
+                                                                 style="width: {{ (employee.positive_forecast_ratio * 100)|round(1) }}%">
+                                                                {{ (employee.positive_forecast_ratio * 100)|round(1) }}%
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>{{ employee.forecast_count }}</td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary" 
+                                                                onclick="viewEmployeeDetails('{{ employeeId }}')">
+                                                            <i class="fas fa-eye"></i> View Details
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Training Information -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="forecasting-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-info-circle text-info"></i>
+                                    Training Information
+                                </h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Training Timestamp:</strong> {{ forecasting_results.summary.training_timestamp }}</p>
+                                        <p><strong>Positive Forecasts:</strong> {{ forecasting_results.summary.positive_forecasts }}</p>
+                                        <p><strong>Negative Forecasts:</strong> {{ forecasting_results.summary.negative_forecasts }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Performance Metrics:</strong></p>
+                                        <ul class="list-unstyled">
+                                            {% for metric, value in forecasting_results.summary.performance_metrics %}
+                                                <li><strong>{{ metric|upper }}:</strong> {{ value|round(2) }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Employee Details Modal -->
+<div class="modal fade" id="employeeModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Employee Forecast Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="employeeModalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Chart data from Twig
+        const performanceData = {
+            positive: {{ forecasting_results.summary.positive_forecasts }},
+            negative: {{ forecasting_results.summary.negative_forecasts }}
+        };
+
+        const monthlyData = {{ forecasting_results.monthly_summary|json_encode|raw }};
+
+        // Performance Distribution Chart
+        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(performanceCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Positive Forecasts', 'Negative Forecasts'],
+                datasets: [{
+                    data: [performanceData.positive, performanceData.negative],
+                    backgroundColor: ['#28a745', '#dc3545'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // Monthly Revenue Chart
+        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+        new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: monthlyData.map(item => `Month ${item.month}`),
+                datasets: [{
+                    label: 'Total Revenue',
+                    data: monthlyData.map(item => item.total_revenue),
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '€' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        function refreshData() {
+            location.reload();
+        }
+
+        function viewEmployeeDetails(employeeId) {
+            fetch(`/ml-forecasting/employee-forecasting/${employeeId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const employee = data.data;
+                        let modalContent = `
+                            <div class="row">
+                                <div class="col-12">
+                                    <h6>Employee ID: ${employee.employee_id}</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-3">
+                                            <div class="text-center">
+                                                <div class="h4 text-success">€${employee.total_predicted_revenue.toLocaleString()}</div>
+                                                <small class="text-muted">Total Revenue</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="text-center">
+                                                <div class="h4 text-info">€${employee.avg_predicted_revenue.toLocaleString()}</div>
+                                                <small class="text-muted">Avg Revenue</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="text-center">
+                                                <div class="h4 text-warning">${(employee.positive_forecast_ratio * 100).toFixed(1)}%</div>
+                                                <small class="text-muted">Positive Ratio</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="text-center">
+                                                <div class="h4 text-primary">${employee.forecast_count}</div>
+                                                <small class="text-muted">Forecasts</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h6>Monthly Forecasts:</h6>
+                                    <div class="row">
+                        `;
+                        
+                        employee.forecasts.forEach(forecast => {
+                            const trendClass = forecast.trend === 'positive' ? 'text-success' : 
+                                             forecast.trend === 'negative' ? 'text-danger' : 'text-muted';
+                            modalContent += `
+                                <div class="col-md-4 mb-2">
+                                    <div class="forecast-month">
+                                        <div class="d-flex justify-content-between">
+                                            <strong>Month ${forecast.month}</strong>
+                                            <span class="${trendClass}">
+                                                <i class="fas fa-${forecast.trend === 'positive' ? 'arrow-up' : 
+                                                                   forecast.trend === 'negative' ? 'arrow-down' : 'minus'}"></i>
+                                            </span>
+                                        </div>
+                                        <div class="h6 ${trendClass}">€${forecast.predicted_revenue.toLocaleString()}</div>
+                                        <small class="text-muted">
+                                            Confidence: ${(forecast.confidence * 100).toFixed(0)}%
+                                        </small>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        modalContent += `
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        document.getElementById('employeeModalBody').innerHTML = modalContent;
+                        new bootstrap.Modal(document.getElementById('employeeModal')).show();
+                    } else {
+                        alert('Error loading employee details: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error loading employee details');
+                });
+        }
+    </script>
+{% endblock %}

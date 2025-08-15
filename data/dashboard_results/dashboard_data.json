@@ -1,0 +1,1554 @@
+{
+  "system_health": {
+    "total_employees": 86,
+    "successful_forecasts": 85,
+    "failed_forecasts": 1,
+    "model_score": "70.1%",
+    "system_status": "healthy"
+  },
+  "summary_metrics": {
+    "total_employees": 86,
+    "avg_monthly_revenue": 2186.8396862745103,
+    "total_predicted_revenue": 557644.1200000001,
+    "positive_forecast_ratio": 100.0,
+    "model_accuracy": 70.09132420091322
+  },
+  "employee_forecasts": [
+    {
+      "parent_id": "821059367GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 13160.36,
+      "avg_revenue": 4386.786666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 5013.77,
+        "M2": 4198.6,
+        "M3": 3947.99
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.36221140048712364,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "651093287UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 13077.75,
+      "avg_revenue": 4359.25,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 4474.14,
+        "M2": 4192.44,
+        "M3": 4411.17
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7291064358BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 12693.96,
+      "avg_revenue": 4231.32,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 4342.84,
+        "M2": 4069.4,
+        "M3": 4281.72
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "651093278BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 11491.85,
+      "avg_revenue": 3830.616666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3996.63,
+        "M2": 3683.39,
+        "M3": 3811.83
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7091453268TOT",
+      "parent_category": "TOT",
+      "success_rate": "100.0%",
+      "total_revenue": 10223.76,
+      "avg_revenue": 3407.92,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3497.74,
+        "M2": 3277.51,
+        "M3": 3448.51
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "839710526UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 9941.52,
+      "avg_revenue": 3313.84,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3401.18,
+        "M2": 3187.03,
+        "M3": 3353.31
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.6143830743460132,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "651049327GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 9930.48,
+      "avg_revenue": 3310.16,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2915.08,
+        "M2": 3035.33,
+        "M3": 3980.07
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.18800900209193017,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "7914053268I-H",
+      "parent_category": "I-H",
+      "success_rate": "100.0%",
+      "total_revenue": 9925.27,
+      "avg_revenue": 3308.4233333333336,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3395.62,
+        "M2": 3181.82,
+        "M3": 3347.83
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "8312405679EIF",
+      "parent_category": "EIF",
+      "success_rate": "100.0%",
+      "total_revenue": 9925.27,
+      "avg_revenue": 3308.4233333333336,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3395.62,
+        "M2": 3181.82,
+        "M3": 3347.83
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "791503268GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 9925.27,
+      "avg_revenue": 3308.4233333333336,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3395.62,
+        "M2": 3181.82,
+        "M3": 3347.83
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "6710459832UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 9713.66,
+      "avg_revenue": 3237.8866666666668,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3359.07,
+        "M2": 3113.7,
+        "M3": 3240.89
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "7810543269GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 9547.54,
+      "avg_revenue": 3182.513333333334,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3266.39,
+        "M2": 3060.73,
+        "M3": 3220.42
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "8391047265GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 9262.17,
+      "avg_revenue": 3087.39,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3290.91,
+        "M2": 2967.2,
+        "M3": 3004.06
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7104932658UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 9189.93,
+      "avg_revenue": 3063.31,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3314.11,
+        "M2": 2942.42,
+        "M3": 2933.4
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.8058594363617706,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "6710453298GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 9157.68,
+      "avg_revenue": 3052.56,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3133.01,
+        "M2": 2935.75,
+        "M3": 3088.92
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "731052689BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 9133.73,
+      "avg_revenue": 3044.5766666666664,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3124.82,
+        "M2": 2928.07,
+        "M3": 3080.84
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7510498326UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 8863.11,
+      "avg_revenue": 2954.3700000000003,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3206.56,
+        "M2": 2837.37,
+        "M3": 2819.18
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "8297104365UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 8739.130000000001,
+      "avg_revenue": 2913.0433333333335,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3183.52,
+        "M2": 2796.75,
+        "M3": 2758.86
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "681497325GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 8666.9,
+      "avg_revenue": 2888.9666666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3456.88,
+        "M2": 2751.27,
+        "M3": 2458.75
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7915032846TOT",
+      "parent_category": "TOT",
+      "success_rate": "100.0%",
+      "total_revenue": 8484.25,
+      "avg_revenue": 2828.0833333333335,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3180.71,
+        "M2": 2710.3,
+        "M3": 2593.24
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "891547326UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 8376.099999999999,
+      "avg_revenue": 2792.033333333333,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3191.4,
+        "M2": 2672.24,
+        "M3": 2512.46
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.6781625008315573,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7104932865GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 8309.3,
+      "avg_revenue": 2769.7666666666664,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3131.03,
+        "M2": 2653.38,
+        "M3": 2524.89
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "6510489327BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 8279.41,
+      "avg_revenue": 2759.8033333333333,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3066.49,
+        "M2": 2647.09,
+        "M3": 2565.83
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "7091432658EIF",
+      "parent_category": "EIF",
+      "success_rate": "100.0%",
+      "total_revenue": 8169.48,
+      "avg_revenue": 2723.16,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 3074.79,
+        "M2": 2608.97,
+        "M3": 2485.72
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "791063285POT",
+      "parent_category": "POT",
+      "success_rate": "100.0%",
+      "total_revenue": 8120.34,
+      "avg_revenue": 2706.78,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2778.12,
+        "M2": 2603.2,
+        "M3": 2739.02
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "879106532COE",
+      "parent_category": "COE",
+      "success_rate": "100.0%",
+      "total_revenue": 8120.33,
+      "avg_revenue": 2706.7766666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2778.11,
+        "M2": 2603.2,
+        "M3": 2739.02
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "831059267BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 7916.42,
+      "avg_revenue": 2638.806666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2588.62,
+        "M2": 2437.49,
+        "M3": 2890.31
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "69127358GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 7755.36,
+      "avg_revenue": 2585.12,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2641.48,
+        "M2": 2668.92,
+        "M3": 2444.96
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "715692043EIF",
+      "parent_category": "EIF",
+      "success_rate": "100.0%",
+      "total_revenue": 7505.389999999999,
+      "avg_revenue": 2501.7966666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2305.43,
+        "M2": 2463.52,
+        "M3": 2736.44
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.18987942967764726,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7091632584GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 7136.64,
+      "avg_revenue": 2378.88,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2397.9,
+        "M2": 2199.07,
+        "M3": 2539.67
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.34212516952178273,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "6190473285BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 6985.88,
+      "avg_revenue": 2328.6266666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2573.74,
+        "M2": 2234.26,
+        "M3": 2177.88
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "789105326GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6900.08,
+      "avg_revenue": 2300.0266666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2358.1,
+        "M2": 2126.68,
+        "M3": 2415.3
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.5789908619323356,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "789103265GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6862.66,
+      "avg_revenue": 2287.5533333333333,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2411.35,
+        "M2": 2115.07,
+        "M3": 2336.24
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "8397104526GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6714.43,
+      "avg_revenue": 2238.1433333333334,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2521.6,
+        "M2": 2144.65,
+        "M3": 2048.18
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "69127385GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6689.73,
+      "avg_revenue": 2229.91,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2380.54,
+        "M2": 2061.36,
+        "M3": 2247.83
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "849710325UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 6647.969999999999,
+      "avg_revenue": 2215.99,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2350.26,
+        "M2": 2048.74,
+        "M3": 2248.97
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "79143268UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 6638.11,
+      "avg_revenue": 2212.7033333333334,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2650.69,
+        "M2": 2106.93,
+        "M3": 1880.49
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "71093265GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6635.59,
+      "avg_revenue": 2211.8633333333332,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2293.94,
+        "M2": 2045.26,
+        "M3": 2296.39
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "697150328GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6612.71,
+      "avg_revenue": 2204.2366666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2366.64,
+        "M2": 2037.37,
+        "M3": 2208.7
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "ridge"
+      }
+    },
+    {
+      "parent_id": "829710536GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6309.74,
+      "avg_revenue": 2103.2466666666664,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2254.6,
+        "M2": 1944.1,
+        "M3": 2111.04
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.03856758089352108,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "729103465BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 6289.34,
+      "avg_revenue": 2096.4466666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2250.91,
+        "M2": 1937.74,
+        "M3": 2100.69
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.08404318068004457,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "6510493278BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 6289.34,
+      "avg_revenue": 2096.4466666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2250.91,
+        "M2": 1937.74,
+        "M3": 2100.69
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.26035061760499856,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "701549326GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6289.34,
+      "avg_revenue": 2096.4466666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2250.91,
+        "M2": 1937.74,
+        "M3": 2100.69
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.5175913453020856,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "6710492385LOW",
+      "parent_category": "LOW",
+      "success_rate": "100.0%",
+      "total_revenue": 6112.85,
+      "avg_revenue": 2037.6166666666668,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2244.88,
+        "M2": 1955.41,
+        "M3": 1912.56
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.7803084882003879,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "8497150326GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 6087.88,
+      "avg_revenue": 2029.2933333333333,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2161.1,
+        "M2": 1876.0,
+        "M3": 2050.78
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "7104925368BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 5988.29,
+      "avg_revenue": 1996.0966666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2143.17,
+        "M2": 1844.99,
+        "M3": 2000.13
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "6510973284TAL",
+      "parent_category": "TAL",
+      "success_rate": "100.0%",
+      "total_revenue": 5988.29,
+      "avg_revenue": 1996.0966666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2143.17,
+        "M2": 1844.99,
+        "M3": 2000.13
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "forest"
+      }
+    },
+    {
+      "parent_id": "7814326905BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 5848.75,
+      "avg_revenue": 1949.5833333333333,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1728.53,
+        "M2": 1788.87,
+        "M3": 2331.35
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.31736377184428877,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "6814597023UP ",
+      "parent_category": "UP ",
+      "success_rate": "100.0%",
+      "total_revenue": 5662.77,
+      "avg_revenue": 1887.5900000000001,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 2046.93,
+        "M2": 1860.3,
+        "M3": 1755.54
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "901532678TOT",
+      "parent_category": "TOT",
+      "success_rate": "100.0%",
+      "total_revenue": 5599.639999999999,
+      "avg_revenue": 1866.5466666666664,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1847.08,
+        "M2": 1997.54,
+        "M3": 1755.02
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.859899804198414,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "8297105346GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 5561.01,
+      "avg_revenue": 1853.67,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1857.81,
+        "M2": 1713.35,
+        "M3": 1989.85
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "651097328BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 5443.01,
+      "avg_revenue": 1814.3366666666668,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1894.88,
+        "M2": 1677.65,
+        "M3": 1870.48
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.8480516621460094,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "6510239748GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 5232.77,
+      "avg_revenue": 1744.256666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1637.81,
+        "M2": 1607.67,
+        "M3": 1987.29
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.39674259346684915,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "8497105326GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4998.9,
+      "avg_revenue": 1666.3,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1873.05,
+        "M2": 1637.58,
+        "M3": 1488.27
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7410532869EIF",
+      "parent_category": "EIF",
+      "success_rate": "100.0%",
+      "total_revenue": 4986.69,
+      "avg_revenue": 1662.2299999999998,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1945.37,
+        "M2": 1587.21,
+        "M3": 1454.11
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.7529968616955703,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "6510932784GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4949.860000000001,
+      "avg_revenue": 1649.9533333333336,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1595.0,
+        "M2": 1523.15,
+        "M3": 1831.71
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.9901347988102228,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "839710265GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4901.24,
+      "avg_revenue": 1633.7466666666667,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1587.32,
+        "M2": 1508.53,
+        "M3": 1805.39
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.5587265000506587,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7104593286BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 4845.52,
+      "avg_revenue": 1615.1733333333334,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1734.18,
+        "M2": 1492.9,
+        "M3": 1618.44
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "709143268BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 4727.76,
+      "avg_revenue": 1575.92,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1688.5,
+        "M2": 1456.69,
+        "M3": 1582.57
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7914032658TAL",
+      "parent_category": "TAL",
+      "success_rate": "100.0%",
+      "total_revenue": 4530.120000000001,
+      "avg_revenue": 1510.0400000000002,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1526.17,
+        "M2": 1395.97,
+        "M3": 1607.98
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.8406401463055764,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "781432965SAG",
+      "parent_category": "SAG",
+      "success_rate": "100.0%",
+      "total_revenue": 4435.950000000001,
+      "avg_revenue": 1478.6500000000003,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1828.0,
+        "M2": 1401.47,
+        "M3": 1206.48
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "73109285GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4351.79,
+      "avg_revenue": 1450.5966666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1493.1,
+        "M2": 1341.31,
+        "M3": 1517.38
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.2138573375941244,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "721036598GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4351.78,
+      "avg_revenue": 1450.5933333333332,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1497.7,
+        "M2": 1341.32,
+        "M3": 1512.76
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.8820161433435143,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7104598326BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 4351.64,
+      "avg_revenue": 1450.5466666666669,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1495.03,
+        "M2": 1341.27,
+        "M3": 1515.34
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "839710526GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4252.36,
+      "avg_revenue": 1417.4533333333331,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1480.49,
+        "M2": 1310.67,
+        "M3": 1461.2
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.6465626472090706,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "739104268GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4177.24,
+      "avg_revenue": 1392.4133333333332,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1467.3,
+        "M2": 1287.43,
+        "M3": 1422.51
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.9705247796877957,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7510483269GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4155.799999999999,
+      "avg_revenue": 1385.2666666666664,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1459.96,
+        "M2": 1280.82,
+        "M3": 1415.02
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.2678428387713051,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "69127385BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 4131.43,
+      "avg_revenue": 1377.1433333333334,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1478.61,
+        "M2": 1272.89,
+        "M3": 1379.93
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.8556913107336855,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "79125348GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4129.41,
+      "avg_revenue": 1376.47,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1454.38,
+        "M2": 1272.65,
+        "M3": 1402.38
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.5237950957535584,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "79108325INT",
+      "parent_category": "INT",
+      "success_rate": "100.0%",
+      "total_revenue": 4101.23,
+      "avg_revenue": 1367.0766666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1453.8,
+        "M2": 1263.84,
+        "M3": 1383.59
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.1450036838829325,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "79105328ERI",
+      "parent_category": "ERI",
+      "success_rate": "100.0%",
+      "total_revenue": 4058.5200000000004,
+      "avg_revenue": 1352.8400000000001,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1444.51,
+        "M2": 1250.58,
+        "M3": 1363.43
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.792843422233011,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "8310597426TAL",
+      "parent_category": "TAL",
+      "success_rate": "100.0%",
+      "total_revenue": 4022.54,
+      "avg_revenue": 1340.8466666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1439.64,
+        "M2": 1239.34,
+        "M3": 1343.56
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.49475793794337064,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "7910432685BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 4013.41,
+      "avg_revenue": 1337.8033333333333,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1436.37,
+        "M2": 1236.53,
+        "M3": 1340.51
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "6510893274GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 4001.54,
+      "avg_revenue": 1333.8466666666666,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1431.48,
+        "M2": 1232.89,
+        "M3": 1337.17
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.6308014145119742,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "791403268GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 3997.91,
+      "avg_revenue": 1332.6366666666665,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1430.83,
+        "M2": 1231.75,
+        "M3": 1335.33
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "90158327GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 3997.91,
+      "avg_revenue": 1332.6366666666665,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1430.83,
+        "M2": 1231.75,
+        "M3": 1335.33
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.5421637927205756,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "65149732BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 3726.3599999999997,
+      "avg_revenue": 1242.12,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1317.69,
+        "M2": 1148.37,
+        "M3": 1260.3
+      },
+      "model_performance": {
+        "accuracy": 100.0,
+        "r2_score": 0.880422165983058,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "831059726BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 3725.3499999999995,
+      "avg_revenue": 1241.783333333333,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1327.0,
+        "M2": 1279.61,
+        "M3": 1118.74
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "831097265GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 3720.41,
+      "avg_revenue": 1240.1366666666665,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1316.63,
+        "M2": 1146.52,
+        "M3": 1257.26
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.7920463639425789,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "83971426BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 3694.7799999999997,
+      "avg_revenue": 1231.5933333333332,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1312.05,
+        "M2": 1138.55,
+        "M3": 1244.18
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.4476052157791608,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "789105326BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 3636.8999999999996,
+      "avg_revenue": 1212.3,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1301.62,
+        "M2": 1120.53,
+        "M3": 1214.75
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.7956140308699184,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "731092685BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 3636.8999999999996,
+      "avg_revenue": 1212.3,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1301.62,
+        "M2": 1120.53,
+        "M3": 1214.75
+      },
+      "model_performance": {
+        "accuracy": 33.33333333333333,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "8297104365BPI",
+      "parent_category": "BPI",
+      "success_rate": "100.0%",
+      "total_revenue": 3636.8999999999996,
+      "avg_revenue": 1212.3,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1301.62,
+        "M2": 1120.53,
+        "M3": 1214.75
+      },
+      "model_performance": {
+        "accuracy": 0.0,
+        "r2_score": 0.47308296976469877,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "829710356GRD",
+      "parent_category": "GRD",
+      "success_rate": "100.0%",
+      "total_revenue": 3636.8999999999996,
+      "avg_revenue": 1212.3,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1301.62,
+        "M2": 1120.53,
+        "M3": 1214.75
+      },
+      "model_performance": {
+        "accuracy": 66.66666666666666,
+        "r2_score": 0.009179035557909554,
+        "model_type": "boosting"
+      }
+    },
+    {
+      "parent_id": "71093268DEP",
+      "parent_category": "DEP",
+      "success_rate": "100.0%",
+      "total_revenue": 3626.5299999999997,
+      "avg_revenue": 1208.8433333333332,
+      "forecasts_count": 3,
+      "monthly_forecasts": {
+        "M1": 1297.91,
+        "M2": 1117.33,
+        "M3": 1211.29
+      },
+      "model_performance": {
+        "accuracy": 50.0,
+        "r2_score": 0.0,
+        "model_type": "boosting"
+      }
+    }
+  ],
+  "generation_timestamp": "2025-08-15T15:51:53.457239",
+  "data_quality": {
+    "employees_with_models": 85,
+    "employees_without_models": 1,
+    "coverage_percentage": 98.83720930232558
+  }
+}

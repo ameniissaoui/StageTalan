@@ -1,0 +1,18 @@
+{# This is a new template for CRA reminder #}
+{% set currentDate = 'now'|date('Y-m-d') %}
+
+<p>Rappel envoyé le {{ currentDate|date('d/m/Y') }}.</p>
+
+{# Subject of the email #}
+Subject: CRA Reminder for {{ currentDate|date('F Y') }}
+
+{# Additional content can be added here #}
+{% if craDueDate > currentDate %}
+    <p>Votre CRA est dû le {{ craDueDate|date('d/m/Y') }}.</p>
+{% else %}
+    <p>Votre CRA est en retard depuis le {{ craDueDate|date('d/m/Y') }}.</p>
+{% endif %}
+
+{# Footer section #}
+<p>Cordialement,</p>
+<p>L'équipe de gestion des CRA</p>

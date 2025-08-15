@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Alerte CRA hebdomadaire - {{ companyName }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { width: 80%; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9; }
+        h1 { color: #dc3545; }
+        h2 { color: #0056b3; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 10px; padding: 8px; border-left: 5px solid; }
+        
+        /* Status-specific styling */
+        .status-not-submitted {
+            background-color: #ffe0e0;
+            border-left-color: #dc3545;
+        }
+        .status-not-verified {
+            background-color: #fff3cd;
+            border-left-color: #ffc107;
+        }
+        .status-partially-submitted {
+            background-color: #e7f3ff;
+            border-left-color: #17a2b8;
+        }
+        .status-default {
+            background-color: #f8f9fa;
+            border-left-color: #6c757d;
+        }
+        
+        .status-text-not-submitted { color: #dc3545; font-weight: bold; }
+        .status-text-not-verified { color: #e67e00; font-weight: bold; }
+        .status-text-partially-submitted { color: #17a2b8; font-weight: bold; }
+        .status-text-default { color: #6c757d; font-weight: bold; }
+        
+        .footer { margin-top: 20px; font-size: 0.9em; color: #777; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 Alerte CRA hebdomadaire - {{ companyName }}</h1>
+        <p>Bonjour Directeur,</p>
+        <p>Ceci est un rapport hebdomadaire des Comptes Rendus d'Activité (CRA) non saisis ou partiellement saisis pour le mois de <strong>{{ monthName }} {{ year }}</strong>, en date du {{ reportDate|date('d/m/Y') }}.</p>
+
+        {% if employeesNeedingAttention is not empty %}
+            <h2>Employés nécessitant une attention particulière :</h2>
+            <ul>
+                {% for data in employeesNeedingAttention %}
+                    {% set statusClass = 'status-default' %}
+                    {% set statusTextClass = 'status-text-default' %}
+                    
+                    {% if data.overallSubmissionStatus == 'Not Submitted' %}
+                        {% set statusClass = 'status-not-submitted' %}
+                        {% set statusTextClass = 'status-text-not-submitted' %}
+                    {% elseif data.overallSubmissionStatus == 'Not Verified' %}
+                        {% set statusClass = 'status-not-verified' %}
+                        {% set statusTextClass = 'status-text-not-verified' %}
+                    {% elseif data.overallSubmissionStatus == 'Partially Submitted' %}
+                        {% set statusClass = 'status-partially-submitted' %}
+                        {% set statusTextClass = 'status-text-partially-submitted' %}
+                    {% endif %}
+                    
+                    <li class="{{ statusClass }}">
+                        <strong>{{ data.employee.employeeCode }}</strong> ({{ data.employee.email ?? 'N/A' }})<br>
+                        Statut global: <span class="{{ statusTextClass }}">{{ data.overallSubmissionStatus }}</span><br>
+                        Pourcentage de soumission: <strong>{{ data.submissionPercentage }}%</strong><br>
+                        Jours non saisis: <strong>{{ data.daysNotSubmitted }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+            <p>Veuillez prendre les mesures nécessaires pour assurer la conformité.</p>
+        {% else %}
+            <p>Félicitations ! Tous les CRA sont saisis pour le mois de <strong>{{ monthName }} {{ year }}</strong>. Aucune action n'est requise pour le moment.</p>
+        {% endif %}
+
+        <div class="footer">
+            <p>Ceci est un email automatique. Veuillez ne pas y répondre.</p>
+            <p>&copy; {{ "now"|date("Y") }} {{ companyName }}. Tous droits réservés.</p>
+        </div>
+    </div>
+</body>
+</html>

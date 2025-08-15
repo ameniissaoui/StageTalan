@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  database:
+    image: postgres:${POSTGRES_VERSION:-16}-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-stage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+    volumes:
+      - database_data:/var/lib/postgresql/data:rw
+    ports:
+      - "5432:5432"
+
+  # Symfony Frontend + PHP Backend
+  symfony:
+    build:
+      context: .
+      dockerfile: Dockerfile.symfony
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./var:/var/www/html/var
+    environment:
+      - ML_API_URL=http://fastapi:8000
+      - DATABASE_URL=postgresql://app:app@database:5432/stage?serverVersion=16
+    depends_on:
+      - database
+      - fastapi
+
+  # FastAPI ML Backend
+  fastapi:
+    build:
+      context: ../backend
+      dockerfile: ../deploy/Dockerfile.fastapi
+    ports:
+      - "8080:8000"
+    volumes:
+      - ../backend:/app
+      - ../ml_data:/app/ml_data
+    environment:
+      - PYTHONPATH=/app
+      - ML_DATA_DIR=/app/ml_data
+      - DATABASE_URL=sqlite:////app/data/forecasting.db
+
+volumes:
+  database_data:

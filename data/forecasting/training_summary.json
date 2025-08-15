@@ -1,0 +1,41 @@
+{
+  "total_employees": 86,
+  "successful_trainings": 85,
+  "failed_trainings": 1,
+  "model_performance": {
+    "random_forest": {
+      "trained_count": 85,
+      "avg_mae": 1176.1417017760662,
+      "avg_rmse": 1318.5537903982258,
+      "avg_r2": 0.07759923270394493,
+      "avg_mape": 51.49682970680655,
+      "avg_accuracy": 45.88235294117646,
+      "median_mae": 882.7646820370375,
+      "best_r2": 0.8058594363617706,
+      "best_accuracy": 100.0
+    },
+    "gradient_boosting": {
+      "trained_count": 85,
+      "avg_mae": 1062.446173928018,
+      "avg_rmse": 1182.1409520721957,
+      "avg_r2": 0.2178514118270909,
+      "avg_mape": 43.61342593237416,
+      "avg_accuracy": 48.4313725490196,
+      "median_mae": 812.392321872028,
+      "best_r2": 0.9901347988102228,
+      "best_accuracy": 100.0
+    },
+    "ridge": {
+      "trained_count": 85,
+      "avg_mae": 1286.1303931683785,
+      "avg_rmse": 1435.1165887906523,
+      "avg_r2": 0.0,
+      "avg_mape": 56.065012348322774,
+      "avg_accuracy": 41.76470588235293,
+      "median_mae": 1030.1,
+      "best_r2": 0.0,
+      "best_accuracy": 100.0
+    }
+  },
+  "training_timestamp": "2025-08-10T18:27:37.507980"
+}
